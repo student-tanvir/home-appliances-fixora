@@ -1,0 +1,163 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeCare Admin Dashboard</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(120deg, #312e81, #2563eb);
+            color: white;
+            padding: 25px;
+        }
+
+        header h1 { margin: 0 0 8px; }
+
+        nav {
+            background: white;
+            padding: 15px 25px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        nav a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 18px #00000008;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            background: #eef2ff;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .stat h2 {
+            margin: 8px 0 0;
+            color: #3730a3;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .note {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🛠️ HomeCare Admin Dashboard</h1>
+        <p>Manage your home appliance service system</p>
+    </header>
+
+    <nav>
+        <a href="/">Home Page</a>
+        <a href="/admin/">Django Admin</a>
+    </nav>
+
+    <main>
+        <div class="card">
+            <h2>Welcome, Admin!</h2>
+            <p class="note">
+                Use your homepage to create, view, update, and delete service
+                requests. Use Django Admin to manage database records once
+                your application is connected to a database.
+            </p>
+            <button onclick="window.location.href='/'">
+                Open HomeCare Homepage
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <p>Total Service Requests</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Pending Requests</p>
+                <h2 id="pending">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Completed Requests</p>
+                <h2 id="completed">0</h2>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+            <h2>📋 Admin Instructions</h2>
+            <p>1. Open the homepage to add customer service requests.</p>
+            <p>2. Assign an engineer to each request.</p>
+            <p>3. Update service status as work progresses.</p>
+            <p>4. Review the summary on this dashboard.</p>
+            <p class="note">
+                Note: This prototype reads records from the same browser's
+                local storage. It is not yet a secure, database-backed admin
+                system.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        const customers = JSON.parse(
+            localStorage.getItem("homeCareCustomers") || "[]"
+        );
+
+        document.getElementById("total").textContent = customers.length;
+
+        document.getElementById("pending").textContent =
+            customers.filter(c => c.status === "Pending" || c.status === "Assigned"
+            ).length;
+
+        document.getElementById("completed").textContent =
+            customers.filter(c => c.status === "Completed").length;
+    </script>
+</body>
+</html>
+```

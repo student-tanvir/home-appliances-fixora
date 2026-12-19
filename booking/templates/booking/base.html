@@ -1,0 +1,5 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Fixora Home Services{% endblock %}</title><link rel="stylesheet" href="{% static 'booking/site.css' %}"></head><body>
+<header class="nav"><a class="logo" href="{% url 'home' %}">✦ fixora<span>.</span></a><div class="links"><a href="{% url 'services' %}">Services</a>{% if user.is_authenticated %}{% if user.is_staff %}<a href="{% url 'staff_dashboard' %}">Admin dashboard</a>{% else %}<a href="{% url 'dashboard' %}">My bookings</a>{% endif %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-button">Log out</button></form>{% else %}<a href="{% url 'login' %}">Log in</a><a class="btn small" href="{% url 'register' %}">Sign up</a>{% endif %}</div></header>
+{% if messages %}<div class="messages">{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main><footer><b>✦ fixora.</b><span>Reliable home services, made simple.</span><small>Django starter project</small></footer></body></html>
